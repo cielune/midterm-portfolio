@@ -1,0 +1,445 @@
+
+/* ======================================================
+      I) OVERALL CONFIGURATION (body, p, titles)
+======================================================*/
+
+body{
+  font-family: monospace;
+  background-color: #f3f8e3;
+  color: #df8da6 ;
+
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 0 8vw;
+  font-size: 14px;
+  line-height:1.6;
+  transition: padding 0.3s ease;
+}
+*{
+  box-sizing: border-box;   /* rend les tailles plus prévisibles */
+}
+h2{
+  font-size: 16px;
+}
+h3{
+  font-size: 22px;
+  padding: 50px 0px 0px 0px;
+  color: #73b554;
+}
+h4{
+  font-size:15px;
+  color: #73b554;
+  margin-bottom: 5px;
+  margin-top: 0;
+  padding:0;
+}
+strong{
+  color:#E27396;
+  font-weight:bolder;
+}
+p{
+    margin-bottom: 1.2rem;
+    margin-top: 0;
+}
+a
+{
+  text-decoration: none;
+    color: #7ac05a;    
+}
+a:hover 
+{
+  color: #528e36;
+}
+
+
+
+
+
+
+
+/* ======================================================
+      II) HEADER
+======================================================*/
+
+.flex-container 
+{
+  display: flex;
+  align-items: center;
+  justify-content: space-between; 
+}
+#header
+{
+  position: fixed;     /* fixe le header en haut */
+  top: 0;              /* tout en haut de la page */
+  left:0;
+  right:0;
+  width:100%;
+  padding: 10px 5vw;
+  background-color: #EFCFE3;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  z-index: 1000;       /* pour qu’il soit au-dessus*/
+}
+
+
+
+
+/* -------------------- header-left ------------------ */
+.header-left
+{
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+.nav-links 
+{
+    display: flex;
+    gap: 25px; /* espace entre chaque lien */
+    align-items: center;
+}
+.nav-links a
+{
+    color: #7ac05a;
+    text-decoration: none;
+    font-weight: bolder;
+    white-space: nowrap;
+    font-size: 15px;/*clamp(0.6rem, 3vw, 0.85rem);*/
+    transition:color 0.2s ease;
+    
+}
+.nav-links a:hover 
+{
+  color: #528e36;
+}
+
+
+
+/* -------------------- header-right ------------------ */
+.header-right
+{
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+.header-right a 
+{
+  color: #7ac05a;
+  display: inline-block;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.header-right a:hover 
+{
+  color: #528e36;
+  transform: scale(1.1);
+}
+.header-right svg 
+{
+  display: block;
+}
+.header-right .icon-email 
+{
+    width: 35px;
+    height: 35px;
+}
+.header-right .icon-github 
+{
+    width: 22px;
+    height: 22px;
+}
+.header-right .icon-linkedin 
+{
+    width: 26px;
+    height: 26px;
+}
+
+
+
+
+
+/* ======================================================
+      III) HOME
+======================================================*/
+#home{ /*="bienvenue..."*/
+    font-size: 20px;
+    padding: 140px 0px 0px;
+    color: #FC97B7;
+    text-align: center;
+}
+
+
+
+
+/* ---------- Cursor ---------- */
+.cursor {
+    display: inline-block;
+    vertical-align: middle;
+    border-right: 4px solid #E27396;
+    border-radius: 2px;
+    height: 1.2em;
+    animation: blinkingCursor 1s steps(50) infinite normal;
+
+}
+.cursor span {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-align: left;
+    max-width: 25ch;
+    animation: typewriter 3s steps(25) 0.5s 1 normal both;
+    
+}
+/* ---------- Animation ---------- */
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 25ch; }
+}
+@keyframes blinkingCursor{
+  from { border-right-color: #E27396; }
+  to { border-right-color: transparent; }
+}
+
+
+
+
+
+/* -------------------- SECTIONS -------------------- */
+.presentation{ /*"je m'appelle Lucie bla bla"*/
+    font-size: 14px;
+    margin: 2rem  auto 3rem;
+    max-width: 650px;
+    color: #86cb65;
+
+}
+
+.banner{
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;  /* très important */
+    height: auto;     /* garde les proportions */
+    background-color: #EFCFE3;
+}
+
+
+.card-wrapper{
+  perspective: 1000px;
+  margin: 0 auto;
+}
+.flip-checkbox{
+  display: none;
+}
+.card-wrapper .card-inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;;
+  cursor: pointer;
+}
+.always-flip .flip-checkbox:checked + .card-inner {
+  transform: rotateY(180deg);
+}
+.always-flip .card-inner:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+/* Style universel des faces (About + Projets) */
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden; /* Empêche de voir l'envers d'une face */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+.card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* L'image remplit toute la carte sans se déformer */
+}
+.card-back {
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  background-color: #EFCFE3;
+  color: #bc5978;
+  transform: rotateY(180deg); /* Position de départ : dos à nous */
+  text-align: center;
+
+  padding: 20px 20px;
+  overflow: hidden;
+  font-size:12px;
+}
+.card-back p{
+  margin-bottom:5px;
+  line-height:1.3;
+  width:100%;
+}
+.card-back a {
+  color: #4A852C;
+  text-decoration: none;
+  font-weight: bold;
+}
+.card-back a:hover {
+  color: #2F571A;
+}
+
+
+
+/* =======================================================
+          COMPORTEMENT PC
+======================================================== */
+.about-description
+{
+  flex:1;
+  display: block;
+}
+.about-container
+{
+  display:flex;
+  align-items:center;
+  gap:50px;
+}
+.mobile-flip{
+  width:240px;
+  height:250px;
+}
+.mobile-flip .card-back{
+  display: none;
+}
+
+.projects-container{
+  display:flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap:40px;
+  padding-bottom: 60px;
+}
+.always-flip{
+  width: 450px;
+  height:250px;
+}
+.always-flip .card-back{
+  display: flex;
+}
+
+ 
+
+/*=======================================================
+          COMPORTEMENT MOBILE
+======================================================== */
+@media (max-width: 992px) {
+  body {
+    padding: 0 40px; /* On réduit les marges latérales à 40px */
+  }
+  #header {
+    padding: 5px 30px; /* On resserre le header */
+  }
+  .always-flip{
+  width: 450px;
+  height:250px;
+}
+}
+
+/* 📲 SMARTPHONES (iPhone SE, écrans inférieurs à 650px) */
+@media (max-width: 650px) {
+  body {
+    padding: 0 15px; /* Suppression des grandes marges de 150px -> passage à 15px */
+  }
+
+  /* --- HEADER RESPONSIVE --- */
+  #header {
+    padding: 5px 15px;
+  }
+  
+  .nav-links {
+    display: none; /* TRÈS IMPORTANT : Fait disparaître tes liens de texte */
+  }
+
+  .header-right {
+    gap: 15px; /* On rapproche un peu les icônes sur petit écran */
+  }
+
+  /* --- ACCUEIL RESPONSIVE --- */
+  #home {
+    padding-top: 100px;
+    font-size:18px;
+  }
+
+  #home h1 {
+    font-size: 20px; /* On rétrécit la taille globale du titre typewriter */
+  }
+
+  .cursor span {
+    max-width: 24ch; /* Conserve le calibrage de l'animation */
+  }
+
+  /* --- À PROPOS RESPONSIVE --- */
+  .about-description {
+    display: none;
+  }
+
+  .mobile-flip{
+    width: 80%;
+    max-width: 280px;
+    margin: 0 auto;
+    height:300px;
+  }
+  .mobile-flip .flip-checkbox:checked + .card-inner {
+  transform: rotateY(180deg);
+}
+  .mobile-flip .card-back {
+    display:flex;
+    background-color: #ffebeb; /* Fond rose pour le contraste */
+    color: #E27396;            /* Texte rose foncé */
+    padding: 25px 20px;
+    font-size: clamp(0.6rem, 4.5% + 5px, 0.8rem);
+    line-height: 1.3;
+  }
+  
+
+  .always-flip{
+    width: 360px;
+    height:280px;
+  }
+  .always-flip .card-back {
+    background-color: #ffebeb; /* Fond rose pour le contraste */
+    color: #E27396;            /* Texte rose foncé */
+    padding: 20px 15px;
+    font-size: 11px;
+    justify-content: space-between;
+  }
+}
+
+
+
+
+
+
+
+
+
+/* ======================================================
+      VII) FOOTER
+====================================================== */
+footer{
+  text-align:center;
+  padding:20px 20px 10px 20px;
+  margin-top:50px;
+  background-color:#EFCFE3;
+  color: #b17184;
+  font-size: 11px;
+  width: 100vw;
+  position :relative;
+  left:50%;
+  right:50%;
+  margin-left: -50vw; 
+  margin-right: -50vw;
+}
+footer p{
+  line-height: 1.4;
+  margin-bottom:0.5rem;
+}
