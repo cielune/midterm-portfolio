@@ -103,7 +103,6 @@ a:hover
     font-weight: bolder;
     white-space: nowrap;
     font-size: 15px;/*clamp(0.6rem, 3vw, 0.85rem);*/
-    transition:color 0.2s ease;
     
 }
 .nav-links a:hover 
@@ -373,9 +372,6 @@ a:hover
     font-size: 20px; /* On rétrécit la taille globale du titre typewriter */
   }
 
-  .cursor span {
-    max-width: 24ch; /* Conserve le calibrage de l'animation */
-  }
 
   /* --- À PROPOS RESPONSIVE --- */
   .about-description {
